@@ -7,6 +7,8 @@ import { UpdateCardDetailsDto } from './dto/update-card-details.dto';
 import { CreateGradingDetailsDto } from './dto/create-grading-details.dto';
 import { UpdateGradingDetailsDto } from './dto/update-grading-details.dto';
 import { PublicProductsQueryDto } from './dto/public-products-query.dto';
+import { CreateSportsDetailsDto } from './dto/create-sports-details.dto';
+import { UpdateSportsDetailsDto } from './dto/update-sports-details.dto';
 
 @Injectable()
 export class ProductsService {
@@ -15,9 +17,14 @@ export class ProductsService {
   async findAll() {
     return this.prisma.products.findMany({
       include: {
-        product_images: true,
+        product_images: {
+          orderBy: {
+            display_order: 'asc',
+          },
+        },
         card_details: true,
         grading_details: true,
+        sports_card_details: true,
 
         product_storage_assignments: {
           where: {
@@ -37,9 +44,14 @@ export class ProductsService {
         slug,
       },
       include: {
-        product_images: true,
+        product_images: {
+          orderBy: {
+            display_order: 'asc',
+          },
+        },
         card_details: true,
         grading_details: true,
+        sports_card_details: true,
 
         product_storage_assignments: {
           where: {
@@ -134,6 +146,7 @@ export class ProductsService {
           },
           card_details: true,
           grading_details: true,
+          sports_card_details: true,
           product_storage_assignments: {
             where: {
               is_current: true,
@@ -373,6 +386,32 @@ export class ProductsService {
       },
       orderBy: {
         display_order: 'asc',
+      },
+    });
+  }
+
+  async createSportsDetails(
+    productId: string,
+    createSportsDetailsDto: CreateSportsDetailsDto,
+  ) {
+    return this.prisma.sports_card_details.create({
+      data: {
+        product_id: productId,
+        ...createSportsDetailsDto,
+      },
+    });
+  }
+
+  async updateSportsDetails(
+    productId: string,
+    updateSportsDetailsDto: UpdateSportsDetailsDto,
+  ) {
+    return this.prisma.sports_card_details.update({
+      where: {
+        product_id: productId,
+      },
+      data: {
+        ...updateSportsDetailsDto,
       },
     });
   }

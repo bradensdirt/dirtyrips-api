@@ -20,6 +20,8 @@ import { CreateGradingDetailsDto } from './dto/create-grading-details.dto';
 import { UpdateGradingDetailsDto } from './dto/update-grading-details.dto';
 import { ReorderProductImagesDto } from './dto/reorder-product-images.dto';
 import { PublicProductsQueryDto } from './dto/public-products-query.dto';
+import { CreateSportsDetailsDto } from './dto/create-sports-details.dto';
+import { UpdateSportsDetailsDto } from './dto/update-sports-details.dto';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
@@ -215,5 +217,37 @@ export class ProductsController {
   })
   setPrimaryImage(@Param('imageId') imageId: string) {
     return this.productsService.setPrimaryImage(imageId);
+  }
+
+  @Post(':productId/sports-details')
+  @ApiOperation({ summary: 'Create sports details for a product' })
+  @ApiParam({
+    name: 'productId',
+    example: '6b4dcb2a-0cf4-43b2-802d-9c334734cfe2',
+  })
+  createSportsDetails(
+    @Param('productId') productId: string,
+    @Body() createSportsDetailsDto: CreateSportsDetailsDto,
+  ) {
+    return this.productsService.createSportsDetails(
+      productId,
+      createSportsDetailsDto,
+    );
+  }
+
+  @Patch(':productId/sports-details')
+  @ApiOperation({ summary: 'Update sports details for a product' })
+  @ApiParam({
+    name: 'productId',
+    example: '6b4dcb2a-0cf4-43b2-802d-9c334734cfe2',
+  })
+  updateSportsDetails(
+    @Param('productId') productId: string,
+    @Body() updateSportsDetailsDto: UpdateSportsDetailsDto,
+  ) {
+    return this.productsService.updateSportsDetails(
+      productId,
+      updateSportsDetailsDto,
+    );
   }
 }
