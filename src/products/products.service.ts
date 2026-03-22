@@ -9,6 +9,10 @@ import { UpdateGradingDetailsDto } from './dto/update-grading-details.dto';
 import { PublicProductsQueryDto } from './dto/public-products-query.dto';
 import { CreateSportsDetailsDto } from './dto/create-sports-details.dto';
 import { UpdateSportsDetailsDto } from './dto/update-sports-details.dto';
+import { CreateTcgDetailsDto } from './dto/create-tcg-details.dto';
+import { UpdateTcgDetailsDto } from './dto/update-tcg-details.dto';
+import { CreateSealedDetailsDto } from './dto/create-sealed-details.dto';
+import { UpdateSealedDetailsDto } from './dto/update-sealed-details.dto';
 
 @Injectable()
 export class ProductsService {
@@ -25,6 +29,8 @@ export class ProductsService {
         card_details: true,
         grading_details: true,
         sports_card_details: true,
+        tcg_card_details: true,
+        sealed_product_details: true,
 
         product_storage_assignments: {
           where: {
@@ -52,6 +58,8 @@ export class ProductsService {
         card_details: true,
         grading_details: true,
         sports_card_details: true,
+        tcg_card_details: true,
+        sealed_product_details: true,
 
         product_storage_assignments: {
           where: {
@@ -147,6 +155,8 @@ export class ProductsService {
           card_details: true,
           grading_details: true,
           sports_card_details: true,
+          tcg_card_details: true,
+          sealed_product_details: true,
           product_storage_assignments: {
             where: {
               is_current: true,
@@ -412,6 +422,58 @@ export class ProductsService {
       },
       data: {
         ...updateSportsDetailsDto,
+      },
+    });
+  }
+
+  async createTcgDetails(
+    productId: string,
+    createTcgDetailsDto: CreateTcgDetailsDto,
+  ) {
+    return this.prisma.tcg_card_details.create({
+      data: {
+        product_id: productId,
+        ...createTcgDetailsDto,
+      },
+    });
+  }
+
+  async updateTcgDetails(
+    productId: string,
+    updateTcgDetailsDto: UpdateTcgDetailsDto,
+  ) {
+    return this.prisma.tcg_card_details.update({
+      where: {
+        product_id: productId,
+      },
+      data: {
+        ...updateTcgDetailsDto,
+      },
+    });
+  }
+
+  async createSealedDetails(
+    productId: string,
+    createSealedDetailsDto: CreateSealedDetailsDto,
+  ) {
+    return this.prisma.sealed_product_details.create({
+      data: {
+        product_id: productId,
+        ...createSealedDetailsDto,
+      },
+    });
+  }
+
+  async updateSealedDetails(
+    productId: string,
+    updateSealedDetailsDto: UpdateSealedDetailsDto,
+  ) {
+    return this.prisma.sealed_product_details.update({
+      where: {
+        product_id: productId,
+      },
+      data: {
+        ...updateSealedDetailsDto,
       },
     });
   }

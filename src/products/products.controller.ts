@@ -22,6 +22,10 @@ import { ReorderProductImagesDto } from './dto/reorder-product-images.dto';
 import { PublicProductsQueryDto } from './dto/public-products-query.dto';
 import { CreateSportsDetailsDto } from './dto/create-sports-details.dto';
 import { UpdateSportsDetailsDto } from './dto/update-sports-details.dto';
+import { CreateTcgDetailsDto } from './dto/create-tcg-details.dto';
+import { UpdateTcgDetailsDto } from './dto/update-tcg-details.dto';
+import { CreateSealedDetailsDto } from './dto/create-sealed-details.dto';
+import { UpdateSealedDetailsDto } from './dto/update-sealed-details.dto';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
@@ -248,6 +252,70 @@ export class ProductsController {
     return this.productsService.updateSportsDetails(
       productId,
       updateSportsDetailsDto,
+    );
+  }
+
+  @Post(':productId/tcg-details')
+  @ApiOperation({ summary: 'Create TCG details for a product' })
+  @ApiParam({
+    name: 'productId',
+    example: '6b4dcb2a-0cf4-43b2-802d-9c334734cfe2',
+  })
+  createTcgDetails(
+    @Param('productId') productId: string,
+    @Body() createTcgDetailsDto: CreateTcgDetailsDto,
+  ) {
+    return this.productsService.createTcgDetails(
+      productId,
+      createTcgDetailsDto,
+    );
+  }
+
+  @Patch(':productId/tcg-details')
+  @ApiOperation({ summary: 'Update TCG details for a product' })
+  @ApiParam({
+    name: 'productId',
+    example: '6b4dcb2a-0cf4-43b2-802d-9c334734cfe2',
+  })
+  updateTcgDetails(
+    @Param('productId') productId: string,
+    @Body() updateTcgDetailsDto: UpdateTcgDetailsDto,
+  ) {
+    return this.productsService.updateTcgDetails(
+      productId,
+      updateTcgDetailsDto,
+    );
+  }
+
+  @Post(':productId/sealed-details')
+  @ApiOperation({ summary: 'Create sealed product details' })
+  @ApiParam({
+    name: 'productId',
+    example: '6b4dcb2a-0cf4-43b2-802d-9c334734cfe2',
+  })
+  createSealedDetails(
+    @Param('productId') productId: string,
+    @Body() createSealedDetailsDto: CreateSealedDetailsDto,
+  ) {
+    return this.productsService.createSealedDetails(
+      productId,
+      createSealedDetailsDto,
+    );
+  }
+
+  @Patch(':productId/sealed-details')
+  @ApiOperation({ summary: 'Update sealed product details' })
+  @ApiParam({
+    name: 'productId',
+    example: '6b4dcb2a-0cf4-43b2-802d-9c334734cfe2',
+  })
+  updateSealedDetails(
+    @Param('productId') productId: string,
+    @Body() updateSealedDetailsDto: UpdateSealedDetailsDto,
+  ) {
+    return this.productsService.updateSealedDetails(
+      productId,
+      updateSealedDetailsDto,
     );
   }
 }
